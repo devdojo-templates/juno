@@ -1,0 +1,20 @@
+# The page shell: the document head, the nav, and the footer. These fields
+# surface under the Layout tab.
+title: Page
+description: The document shell — title, meta description, and the nav's current-page marker
+fields:
+    title:
+        type: text
+        label: Browser title
+        description: Shown in the tab and in search results.
+        default: Juno Park
+    description:
+        type: textarea
+        label: Meta description
+        rows: 3
+        default: Designer and developer in Portland, Oregon. Writing about interface craft and the small tools I ship.
+    current:
+        type: text
+        label: Current nav path
+        description: The nav link matching this path gets the amber dot. Use the URL exactly as it appears in the nav, e.g. /writing.
+        default: /

@@ -1,0 +1,25 @@
+title: Contact
+description: The closing invitation and the email address
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: Say hello.
+    body:
+        type: textarea
+        label: Supporting paragraph
+        rows: 4
+        default: "I read everything and reply to most of it. Good reasons to write: you are stuck on an interface problem, you disagree with something here, or you have four to six weeks of work and a team worth joining."
+    emailText:
+        type: text
+        label: Email shown
+        default: juno@junopark.example
+    emailLink:
+        type: url
+        label: Email link
+        default: mailto:juno@junopark.example
+    showSocial:
+        type: toggle
+        label: Repeat the elsewhere links
+        description: Off by default — the footer already carries them on every page.
+        default: ""

@@ -1,0 +1,11 @@
+title: More writing
+description: The other posts, listed at the foot of an article. Fed by the post page, which leaves out whichever post is open.
+fields:
+    label:
+        type: text
+        label: Section label
+        default: More.
+    exclude:
+        type: text
+        label: Slug to leave out
+        default: ""

@@ -1,0 +1,20 @@
+<Props
+    title="There is nothing at this address."
+    body="Either it moved, or I deleted it. I write about deleting things fairly often, so the second one is more likely than it should be."
+    linkText="Back to the writing"
+    linkUrl="/writing"
+/>
+<section class="mx-auto flex min-h-[60svh] max-w-3xl flex-col justify-center px-6 py-24">
+
+    <h1 class="max-w-[18ch] font-display text-[clamp(2.25rem,6vw,3.25rem)] leading-[1.08] font-normal tracking-[-0.02em] text-balance">{title}</h1>
+
+    <p class="mt-6 max-w-[56ch] text-base/7 text-pretty text-muted">{body}</p>
+
+    <a href="{linkUrl}" class="group mt-8 inline-flex items-center gap-1.5 self-start text-base text-accent-deep underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+        {linkText}
+        <svg viewBox="0 0 16 16" class="size-4 h-lh shrink-0 fill-current transition-[translate] duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+            <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd"/>
+        </svg>
+    </a>
+
+</section>

@@ -1,0 +1,6 @@
+# Column types for timeline.json — the career list on the About page.
+fields:
+    period: { type: text }
+    role: { type: text }
+    place: { type: text }
+    note: { type: textarea }

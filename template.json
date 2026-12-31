@@ -1,0 +1,19 @@
+{
+    "name": "Juno",
+    "dialect": "html",
+    "description": "A quiet personal site for someone who writes — an oversized serif voice on warm paper, hairline-ruled lists of writing and projects, and a Now page.",
+    "icon": "🌙",
+    "repo": "https://github.com/devdojo-templates/juno",
+    "order": 42,
+    "category": "blog",
+    "theme": "light",
+    "accent": "#B87D12",
+    "pages": [
+        "Home",
+        "Writing",
+        "Post",
+        "Projects",
+        "About",
+        "Now"
+    ]
+}

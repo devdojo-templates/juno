@@ -1,0 +1,62 @@
+<Props
+    label="Projects."
+    showAll=""
+    showMore="1"
+    moreText="All projects"
+    moreLink="/projects"
+/>
+<section class="mx-auto max-w-3xl px-6 pt-16 sm:pt-24">
+    <div class="grid gap-8 md:grid-cols-[7rem_1fr] md:gap-12">
+
+        <h2 class="font-display text-3xl font-normal tracking-tight">{label}</h2>
+
+        <div class="min-w-0">
+            <!--
+                The same row grammar as the writing list, deliberately — only
+                the contents differ: a status beside the name, and a year that
+                becomes "Visit" under the cursor. Turn on "Show every project"
+                for the full run; otherwise the four newest appear.
+            -->
+            <ul role="list" class="border-t border-line">
+                <Foreach projects="project">
+                    <Continue condition="!showAll and loop.index > 3" />
+                    <li class="border-b border-line">
+                        <a href="{project.url}" target="_blank" rel="noopener" class="row-link py-5" data-reveal>
+                            <span class="row-mark absolute top-6 left-0 h-4 w-0.5 bg-accent" aria-hidden="true"></span>
+                            <div class="row-body flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2.5">
+                                        <h3 class="text-base font-medium text-ink sm:text-[1.0625rem]">{project.name}</h3>
+                                        <If project.status>
+                                            <p class="flex items-center gap-1.5 text-sm text-faint">
+                                                <If project.status="Active">
+                                                    <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                                                </If>
+                                                {project.status}
+                                            </p>
+                                        </If>
+                                    </div>
+                                    <p class="mt-1.5 max-w-[62ch] text-base text-pretty text-muted sm:text-sm">{project.description}</p>
+                                </div>
+                                <div class="row-meta shrink-0 text-base tabular-nums sm:text-sm">
+                                    <span class="row-meta-rest text-faint">{project.year}</span>
+                                    <span class="row-meta-hover text-accent-deep">Visit</span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                </Foreach>
+            </ul>
+
+            <If showMore>
+                <a href="{moreLink}" class="group mt-6 inline-flex items-center gap-1.5 text-base text-muted hover:text-ink sm:text-sm">
+                    {moreText}
+                    <svg viewBox="0 0 16 16" class="size-4 h-lh shrink-0 fill-current transition-[translate] duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd"/>
+                    </svg>
+                </a>
+            </If>
+        </div>
+
+    </div>
+</section>

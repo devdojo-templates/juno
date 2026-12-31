@@ -1,0 +1,28 @@
+# The site-wide top bar. Juno has no logo mark by design — the avatar is the
+# identity, so it doubles as the home link.
+title: Navigation
+description: The top bar — avatar, name, role, and the primary links
+fields:
+    avatar:
+        type: image
+        label: Avatar
+        description: Also the favicon. Upload a square image; it is masked to a circle.
+        default: /images/avatar.png
+    showRole:
+        type: toggle
+        label: Show role beside the name
+        description: Hidden on small screens either way.
+        default: "1"
+    current:
+        type: text
+        label: Current nav path
+        default: /
+    links:
+        type: repeater
+        label: Navigation links
+        source: site.nav_links
+        item_label: label
+        add_button_label: Add link
+        sub_fields:
+            label: text
+            url: url

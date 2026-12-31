@@ -1,0 +1,44 @@
+<Props
+    title="Juno Park"
+    description="Designer and developer in Portland, Oregon. Writing about interface craft and the small tools I ship."
+    current="/"
+/>
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{title}</title>
+    <meta name="description" content="{description}">
+
+    <!-- The avatar doubles as the icon: this site has no separate logo mark. -->
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="180x180">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Newsreader carries the voice, Inter carries the information. Two families, nothing else. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind, then the token layer and the row system in src/css/site.css -->
+    <Vite src="src/css/site.css" />
+
+    <!-- Flags JavaScript before first paint, which is what arms the reveals at all. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="/js/main.js" defer></script>
+</head>
+<body class="isolate min-h-dvh bg-canvas font-sans text-ink" data-instant-navigation>
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-base focus:text-canvas">Skip to content</a>
+
+    <Nav :current="current"/>
+
+    <main id="main">
+        <Slot />
+    </main>
+
+    <Footer/>
+
+</body>
+</html>

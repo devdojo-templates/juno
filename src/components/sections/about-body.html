@@ -1,0 +1,30 @@
+<Props
+    avatar="/images/avatar.png"
+    showPortrait="1"
+    lead="I have been making software interfaces for eleven years, which is long enough to have watched the same three ideas come back around under different names."
+    paragraphTwo="I started in front-end at a small agency in 2015, on the theory that a designer who can ship is worth two who cannot. That turned out to be true, though not for the reason I expected: the value was never the code, it was that I stopped proposing things that could not exist."
+    paragraphThree="Since 2024 I have worked for myself, mostly in four-to-six week stretches with teams of three to ten people. The work is usually one of two shapes — a system that has grown faster than its rules, or a product that knows what it does but not how to say it."
+    paragraphFour="Outside of that I keep a small shelf of tools I made for myself, a letter that goes out twice a year on paper, and a running list of things I would like to take out of the world rather than add to it."
+/>
+<section class="mx-auto max-w-3xl px-6 pt-12 sm:pt-16">
+    <div class="grid gap-10 md:grid-cols-[7rem_1fr] md:gap-12">
+
+        <If showPortrait>
+            <img src="{avatar}" alt="Portrait of {site.author}" width="320" height="320" class="size-20 rounded-full ring-1 ring-line">
+        </If>
+
+        <div class="min-w-0 max-w-[68ch] space-y-6">
+            <p class="text-lg/8 text-pretty text-ink">{lead}</p>
+            <If paragraphTwo>
+                <p class="text-base/7 text-pretty text-muted">{paragraphTwo}</p>
+            </If>
+            <If paragraphThree>
+                <p class="text-base/7 text-pretty text-muted">{paragraphThree}</p>
+            </If>
+            <If paragraphFour>
+                <p class="text-base/7 text-pretty text-muted">{paragraphFour}</p>
+            </If>
+        </div>
+
+    </div>
+</section>

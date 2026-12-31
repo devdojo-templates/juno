@@ -1,0 +1,356 @@
+/*
+    Juno — the whole design system.
+
+    Every color and font the template uses is declared once, here, in @theme.
+    Sections only ever reach for the utilities those tokens generate
+    (bg-canvas, text-ink, text-muted, border-line, text-accent, font-display),
+    so retuning the site is retuning this one block.
+*/
+
+@theme {
+    /* Type: Newsreader carries the voice, Inter carries the information. */
+    --font-display: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Surfaces — warm paper, never pure white. */
+    --color-canvas: #fbfaf8;
+    --color-surface: #ffffff;
+
+    /*
+        Text, in three tiers. Every one of them clears WCAG AA on the canvas:
+        17.0, 7.3, and 4.7 to one. The faint tier carries dates and meta — it
+        is still read, so it is not allowed to drift any lighter than this.
+    */
+    --color-ink: #191817;
+    --color-muted: #57534d;
+    --color-faint: #767069;
+
+    /*
+        Hairlines are an alpha of the ink rather than a solid gray, so a rule
+        sits correctly on the canvas and on the tinted Now band alike.
+    */
+    --color-line: color-mix(in oklab, var(--color-ink) 12%, transparent);
+    --color-line-strong: color-mix(in oklab, var(--color-ink) 22%, transparent);
+
+    /*
+        The accent, in two weights, because one amber cannot do both jobs.
+        `accent` is the bright one and is never text: the row mark, the status
+        dots, the avatar ring, underlines, and the one button fill (3.4:1,
+        which is the bar for a graphical element). `accent-deep` is the same
+        hue taken dark enough to be read — 5.3:1 — and is the only amber
+        allowed on a word.
+    */
+    --color-accent: #b87d12;
+    --color-accent-deep: #8f5f0c;
+    --color-accent-ink: var(--color-ink);
+    --color-accent-wash: color-mix(in oklab, var(--color-accent) 7%, var(--color-canvas));
+
+    /* Fast in, long soft settle. One easing for everything interactive. */
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html {
+    background-color: var(--color-canvas);
+}
+
+/* One stray wide element must never give the whole page a sideways scroll. */
+body {
+    overflow-x: clip;
+}
+
+::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 28%, transparent);
+    color: var(--color-ink);
+}
+
+/* A crisp amber ring instead of the browser's default halo. */
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/*
+    ── The row ──────────────────────────────────────────────────────────────
+    Juno's signature interaction, and the only thing on the site that moves
+    on demand. Every list — writing, projects, the archive, the post footer —
+    is built from it, so the whole site feels identical to touch.
+
+    On hover or keyboard focus an amber mark arrives in the margin, the row
+    steps aside to make room for it, and the trailing date crossfades into
+    "Read". The row moves as one object, which is the point: a partial rule
+    creeping along the baseline reads as unfinished, a whole row stepping
+    aside reads as an answer. Nothing lifts, scales, or casts a shadow.
+*/
+@utility row-link {
+    position: relative;
+    display: block;
+}
+
+/* The mark. Sits in the margin, aligned to the cap height of the title. */
+@utility row-mark {
+    opacity: 0;
+    translate: -6px 0;
+    transition:
+        opacity 0.2s var(--ease-out-quart),
+        translate 0.25s var(--ease-out-quart);
+
+    .row-link:hover &,
+    .row-link:focus-visible & {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Everything in the row travels together, so nothing looks left behind. */
+@utility row-body {
+    transition: translate 0.25s var(--ease-out-quart);
+
+    .row-link:hover &,
+    .row-link:focus-visible & {
+        translate: 10px 0;
+    }
+}
+
+/*
+    The trailing meta: the date and its "Read" replacement occupy the same
+    grid cell, so the swap costs no layout and the row never reflows.
+*/
+@utility row-meta {
+    display: grid;
+    /*
+        Both labels share one cell, so the cell is as wide as the date. Without
+        this the shorter "Read" would sit at the cell's left edge instead of
+        landing where the date's right edge was.
+    */
+    justify-items: end;
+
+    & > * {
+        grid-area: 1 / 1;
+        transition: opacity 0.2s var(--ease-out-quart);
+    }
+}
+
+@utility row-meta-rest {
+    .row-link:hover &,
+    .row-link:focus-visible & {
+        opacity: 0;
+    }
+}
+
+@utility row-meta-hover {
+    opacity: 0;
+
+    .row-link:hover &,
+    .row-link:focus-visible & {
+        opacity: 1;
+    }
+}
+
+/*
+    ── Reveals ──────────────────────────────────────────────────────────────
+    Deliberately not applied to every section — only the opening statement and
+    the two home lists get one, so the page has a single entrance rather than
+    the same animation five times. main.js adds .js before first paint, so
+    without JavaScript nothing is ever hidden.
+*/
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+        opacity 0.7s var(--ease-out-quart),
+        translate 0.7s var(--ease-out-quart);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reveal-1 { --reveal-delay: 60ms; }
+.reveal-2 { --reveal-delay: 120ms; }
+.reveal-3 { --reveal-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    /*
+        The mark still appears on hover — it just arrives in place rather than
+        sliding in, and the row holds still instead of stepping aside.
+    */
+    .row-mark,
+    .row-body,
+    .row-meta > * {
+        transition: none;
+    }
+
+    .row-mark {
+        translate: 0 0;
+    }
+
+    .row-link:hover .row-body,
+    .row-link:focus-visible .row-body {
+        translate: 0 0;
+    }
+}
+
+/*
+    ── Prose ────────────────────────────────────────────────────────────────
+    The body of a post, rendered from the collection entry's `content` HTML.
+    Width is set in the markup with max-w-[68ch], never here.
+*/
+.prose {
+    color: var(--color-muted);
+    font-size: var(--text-base);
+    line-height: --spacing(7);
+}
+
+.prose > * + * {
+    margin-top: --spacing(6);
+}
+
+.prose h2,
+.prose h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+}
+
+.prose h2 {
+    margin-top: --spacing(12);
+    font-size: var(--text-2xl);
+    line-height: --spacing(8);
+    font-weight: 500;
+}
+
+.prose h3 {
+    margin-top: --spacing(10);
+    font-size: var(--text-xl);
+    line-height: --spacing(7);
+    font-weight: 500;
+}
+
+.prose p.lead {
+    color: var(--color-ink);
+    font-size: var(--text-lg);
+    line-height: --spacing(8);
+}
+
+.prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.prose em {
+    font-family: var(--font-display);
+    font-size: 1.075em;
+    font-style: italic;
+}
+
+.prose a {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-line-strong);
+}
+
+@variant hover {
+    .prose a {
+        text-decoration-color: var(--color-accent);
+    }
+}
+
+.prose ul,
+.prose ol {
+    padding-left: --spacing(5);
+}
+
+.prose ul {
+    list-style: disc;
+}
+
+.prose ol {
+    list-style: decimal;
+}
+
+.prose li {
+    margin-top: --spacing(2);
+    padding-left: --spacing(1);
+}
+
+.prose li::marker {
+    color: var(--color-faint);
+}
+
+.prose blockquote {
+    margin-block: --spacing(10);
+    border-left: 1px solid var(--color-accent);
+    padding-left: --spacing(6);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: --spacing(8);
+    color: var(--color-ink);
+}
+
+.prose blockquote p {
+    margin-top: 0;
+}
+
+.prose blockquote cite {
+    display: block;
+    margin-top: --spacing(3);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-style: normal;
+    color: var(--color-faint);
+}
+
+.prose code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-size: 0.875em;
+    color: var(--color-ink);
+    background-color: color-mix(in oklab, var(--color-ink) 5%, transparent);
+    border-radius: var(--radius-sm);
+    padding: 0.15em 0.4em;
+}
+
+.prose pre {
+    background-color: color-mix(in oklab, var(--color-ink) 4%, transparent);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    padding: --spacing(5);
+    overflow-x: auto;
+    font-size: var(--text-sm);
+    line-height: --spacing(6);
+}
+
+.prose pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+}
+
+.prose hr {
+    margin-block: --spacing(12);
+    border: 0;
+    border-top: 1px solid var(--color-line);
+}
+
+.prose img {
+    border-radius: var(--radius-lg);
+    outline: 1px solid color-mix(in oklab, var(--color-ink) 6%, transparent);
+    outline-offset: -1px;
+}
+
+.prose figcaption {
+    margin-top: --spacing(3);
+    font-size: var(--text-sm);
+    color: var(--color-faint);
+}

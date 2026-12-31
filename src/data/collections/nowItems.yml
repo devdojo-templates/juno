@@ -1,0 +1,4 @@
+# Column types for nowItems.json — the short list on the Now page.
+fields:
+    label: { type: text }
+    detail: { type: textarea }

@@ -1,0 +1,32 @@
+title: About body
+description: The portrait in the left rail and the biography beside it
+fields:
+    showPortrait:
+        type: toggle
+        label: Show the portrait
+        default: "1"
+    avatar:
+        type: image
+        label: Portrait
+        default: /images/avatar.png
+    lead:
+        type: textarea
+        label: Opening paragraph
+        rows: 4
+        default: I have been making software interfaces for eleven years, which is long enough to have watched the same three ideas come back around under different names.
+    paragraphTwo:
+        type: textarea
+        label: Second paragraph
+        rows: 5
+        description: Leave any of the paragraphs below empty to drop it.
+        default: "I started in front-end at a small agency in 2015, on the theory that a designer who can ship is worth two who cannot. That turned out to be true, though not for the reason I expected: the value was never the code, it was that I stopped proposing things that could not exist."
+    paragraphThree:
+        type: textarea
+        label: Third paragraph
+        rows: 5
+        default: Since 2024 I have worked for myself, mostly in four-to-six week stretches with teams of three to ten people. The work is usually one of two shapes — a system that has grown faster than its rules, or a product that knows what it does but not how to say it.
+    paragraphFour:
+        type: textarea
+        label: Fourth paragraph
+        rows: 5
+        default: Outside of that I keep a small shelf of tools I made for myself, a letter that goes out twice a year on paper, and a running list of things I would like to take out of the world rather than add to it.

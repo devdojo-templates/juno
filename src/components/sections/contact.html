@@ -1,0 +1,28 @@
+<Props
+    heading="Say hello."
+    body="I read everything and reply to most of it. Good reasons to write: you are stuck on an interface problem, you disagree with something here, or you have four to six weeks of work and a team worth joining."
+    emailText="juno@junopark.example"
+    emailLink="mailto:juno@junopark.example"
+    showSocial=""
+/>
+<section id="contact" class="mx-auto max-w-3xl px-6 pt-16 sm:pt-24">
+    <div class="border-t border-line pt-12 sm:pt-16">
+
+        <h2 class="max-w-[18ch] font-display text-[clamp(2rem,5.5vw,3rem)] leading-[1.08] font-normal tracking-[-0.02em] text-balance">{heading}</h2>
+
+        <p class="mt-6 max-w-[56ch] text-base/7 text-pretty text-muted">{body}</p>
+
+        <a href="{emailLink}" class="mt-8 inline-block font-display text-2xl text-ink underline decoration-line-strong decoration-1 underline-offset-[6px] hover:decoration-accent sm:text-3xl">{emailText}</a>
+
+        <If showSocial>
+            <ul role="list" class="mt-10 flex flex-wrap gap-x-6 gap-y-2">
+                <Foreach site.social="link">
+                    <li class="text-base sm:text-sm">
+                        <a href="{link.url}" target="_blank" rel="noopener" class="text-muted underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent">{link.label}</a>
+                    </li>
+                </Foreach>
+            </ul>
+        </If>
+
+    </div>
+</section>

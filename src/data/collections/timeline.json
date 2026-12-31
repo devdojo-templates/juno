@@ -1,0 +1,26 @@
+[
+    {
+        "period": "2024 — Now",
+        "role": "Independent",
+        "place": "Portland",
+        "note": "Design and front-end for small product teams, usually four to six weeks at a time."
+    },
+    {
+        "period": "2021 — 2024",
+        "role": "Staff Designer",
+        "place": "Vantage",
+        "note": "Built and maintained the design system. Wrote most of the documentation, which turned out to be the job."
+    },
+    {
+        "period": "2018 — 2021",
+        "role": "Product Designer",
+        "place": "Loomwork",
+        "note": "The scheduling product, then the mobile app, then the long rebuild of both."
+    },
+    {
+        "period": "2015 — 2018",
+        "role": "Front-end Developer",
+        "place": "Harbourside",
+        "note": "Where I learned that a designer who can ship is worth two who cannot."
+    }
+]

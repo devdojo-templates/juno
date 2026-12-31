@@ -1,0 +1,29 @@
+<Props
+    statement="Rewriting Kettle for the fourth time, reading Christopher Alexander out of order, and learning enough Norwegian to be politely useless in Bergen this autumn."
+    updated="Updated August 12, 2026"
+    linkText="The full Now page"
+    linkUrl="/now"
+/>
+<!--
+    The composition break. Everything above and below sits in a 3xl column;
+    this band runs wider and carries the only tinted surface on the site.
+
+    The surface breaks the grid but the type does not: from xl up, px-38 is
+    exactly the 8rem the band overhangs the column plus the column's own px-6,
+    so the statement starts on the same left edge as every paragraph above it.
+-->
+<section class="px-6 pt-16 sm:pt-24">
+    <div class="mx-auto max-w-5xl rounded-2xl bg-accent-wash px-8 py-12 sm:px-14 sm:py-16 xl:px-38">
+
+        <p class="max-w-[34ch] font-display text-2xl leading-[1.32] text-pretty text-ink sm:text-[2rem]">{statement}</p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-base sm:text-sm">
+            <p class="flex items-center gap-2 text-muted">
+                <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                {updated}
+            </p>
+            <a href="{linkUrl}" class="text-accent-deep underline decoration-line-strong underline-offset-4 hover:decoration-accent">{linkText}</a>
+        </div>
+
+    </div>
+</section>

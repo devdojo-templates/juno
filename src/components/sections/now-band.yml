@@ -1,0 +1,20 @@
+title: Now band
+description: The wide tinted band that breaks the page's column — one sentence about what is happening at the moment
+fields:
+    statement:
+        type: textarea
+        label: Statement
+        rows: 4
+        default: Rewriting Kettle for the fourth time, reading Christopher Alexander out of order, and learning enough Norwegian to be politely useless in Bergen this autumn.
+    updated:
+        type: text
+        label: Updated line
+        default: Updated August 12, 2026
+    linkText:
+        type: text
+        label: Link text
+        default: The full Now page
+    linkUrl:
+        type: url
+        label: Link
+        default: /now

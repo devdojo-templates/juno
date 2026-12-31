@@ -1,0 +1,9 @@
+# Column types for projects.json. Leave `status` empty on a project that
+# needs no label; only Active and Archived carry one in the design.
+fields:
+    name: { type: text }
+    description: { type: textarea }
+    year: { type: text }
+    status: { type: text }
+    url: { type: url }
+    external: { type: toggle }

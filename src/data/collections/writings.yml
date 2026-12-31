@@ -1,0 +1,11 @@
+# Column types for writings.json — what the Content editor and any
+# repeater listing this collection use to pick an input for each column.
+fields:
+    title: { type: text }
+    slug: { type: text }
+    description: { type: textarea }
+    dateFormatted: { type: text }
+    year: { type: text }
+    readTime: { type: text }
+    link: { type: url }
+    content: { type: richtext }

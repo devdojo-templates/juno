@@ -1,0 +1,20 @@
+title: Not found
+description: The 404 page
+fields:
+    title:
+        type: text
+        label: Heading
+        default: There is nothing at this address.
+    body:
+        type: textarea
+        label: Supporting paragraph
+        rows: 3
+        default: Either it moved, or I deleted it. I write about deleting things fairly often, so the second one is more likely than it should be.
+    linkText:
+        type: text
+        label: Link text
+        default: Back to the writing
+    linkUrl:
+        type: url
+        label: Link
+        default: /writing

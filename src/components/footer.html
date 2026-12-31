@@ -1,0 +1,24 @@
+<Props
+    note="Built slowly, in Portland. Set in Newsreader and Inter."
+    copyright="© 2026 Juno Park"
+/>
+<footer class="mx-auto max-w-3xl px-6 pt-16 pb-16 sm:pt-24">
+    <div class="flex flex-col gap-8 border-t border-line pt-8 sm:flex-row sm:items-start sm:justify-between">
+
+        <div>
+            <p class="text-base text-ink">{site.author}</p>
+            <p class="mt-1 max-w-[46ch] text-base text-pretty text-muted sm:text-sm">{note}</p>
+            <p class="mt-6 text-base text-faint sm:text-sm">{copyright}</p>
+        </div>
+
+        <!-- Links come from site.json (social) so one edit updates every surface. -->
+        <ul role="list" class="flex flex-col gap-2 sm:items-end">
+            <Foreach site.social="link">
+                <li class="text-base sm:text-sm">
+                    <a href="{link.url}" target="_blank" rel="noopener" class="font-normal text-muted underline decoration-line underline-offset-4 hover:text-ink hover:decoration-accent">{link.label}</a>
+                </li>
+            </Foreach>
+        </ul>
+
+    </div>
+</footer>

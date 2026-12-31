@@ -1,0 +1,40 @@
+# The article shell for a post. Every field here is filled from the matched
+# writings entry by the dynamic page, so editing a post means editing the
+# entry in Content, not this layout.
+title: Post
+description: The article shell — back link, title, date and read time, then the body and the list of other posts
+fields:
+    title:
+        type: text
+        label: Post title
+        default: A post
+    description:
+        type: textarea
+        label: Meta description
+        rows: 3
+        default: ""
+    date:
+        type: text
+        label: Date
+        default: ""
+    readTime:
+        type: text
+        label: Read time
+        default: ""
+    backText:
+        type: text
+        label: Back link text
+        default: All writing
+    backLink:
+        type: url
+        label: Back link
+        default: /writing
+    exclude:
+        type: text
+        label: Slug to leave out
+        description: The post currently open, so the list at the foot never links back to the page you are on.
+        default: ""
+    showMore:
+        type: toggle
+        label: Show more posts at the end
+        default: "1"

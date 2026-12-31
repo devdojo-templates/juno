@@ -1,0 +1,16 @@
+title: Page header
+description: The title and optional standfirst at the top of an inner page
+fields:
+    title:
+        type: text
+        label: Title
+        default: Writing.
+    showLead:
+        type: toggle
+        label: Show the standfirst
+        default: "1"
+    lead:
+        type: textarea
+        label: Standfirst
+        rows: 3
+        default: Essays about interface craft, mostly written to work out what I think.

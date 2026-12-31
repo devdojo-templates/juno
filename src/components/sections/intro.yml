@@ -1,0 +1,35 @@
+title: Intro
+description: The opening statement — an oversized serif greeting, a paragraph, and the availability line
+fields:
+    greeting:
+        type: text
+        label: Greeting
+        description: The first line of the headline. Sits on its own line above the sentence.
+        default: Hey there.
+    heading:
+        type: textarea
+        label: Headline
+        rows: 3
+        default: "I'm Juno, a designer and developer living in Portland, Oregon."
+    body:
+        type: textarea
+        label: Supporting paragraph
+        rows: 5
+        default: I build interfaces for small product teams, usually four to six weeks at a time. I write here about the craft of it — hover states worth three weeks, empty screens nobody designed, and the features worth deleting.
+    showAvailability:
+        type: toggle
+        label: Show the availability line
+        default: "1"
+    availability:
+        type: text
+        label: Availability
+        description: Carries the amber status dot.
+        default: Independent since 2024. Taking one project this spring.
+    contactText:
+        type: text
+        label: Contact link text
+        default: juno@junopark.example
+    contactLink:
+        type: url
+        label: Contact link
+        default: mailto:juno@junopark.example

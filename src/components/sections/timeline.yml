@@ -1,0 +1,18 @@
+title: Work timeline
+description: The career list on the About page — periods on the left, roles on the right
+fields:
+    label:
+        type: text
+        label: Section label
+        default: Work.
+    timeline:
+        type: repeater
+        label: Roles
+        description: Newest first. These rows are not links, so they carry no hover.
+        item_label: role
+        add_button_label: Add role
+        sub_fields:
+            period: text
+            role: text
+            place: text
+            note: textarea

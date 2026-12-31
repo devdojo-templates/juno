@@ -1,0 +1,34 @@
+<Props
+    updated="Updated August 12, 2026, from a kitchen table in Portland."
+    lead="This is a Now page: what has my attention at the moment I last edited it, rather than a résumé of everything I have ever done."
+    paragraphTwo="The short version is that I am trying to finish one thing before starting another, which I have never once managed and am attempting again anyway."
+    label="Currently."
+/>
+<section class="mx-auto max-w-3xl px-6 pt-12 sm:pt-16">
+
+    <div class="max-w-[68ch] space-y-6">
+        <p class="text-lg/8 text-pretty text-ink">{lead}</p>
+        <If paragraphTwo>
+            <p class="text-base/7 text-pretty text-muted">{paragraphTwo}</p>
+        </If>
+    </div>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-[7rem_1fr] md:gap-12">
+
+        <h2 class="font-display text-3xl font-normal tracking-tight">{label}</h2>
+
+        <!-- Rows come from the nowItems collection. -->
+        <dl class="min-w-0 border-t border-line">
+            <Foreach nowItems="item">
+                <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                    <dt class="text-base font-medium text-ink sm:text-[1.0625rem]">{item.label}</dt>
+                    <dd class="max-w-[58ch] min-w-0 text-base text-pretty text-muted sm:text-sm">{item.detail}</dd>
+                </div>
+            </Foreach>
+        </dl>
+
+    </div>
+
+    <p class="mt-10 text-base text-faint sm:text-sm">{updated}</p>
+
+</section>

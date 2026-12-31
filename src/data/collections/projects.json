@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Kettle",
+        "description": "A menu-bar timer that only knows one interval.",
+        "year": "2026",
+        "status": "Active",
+        "url": "https://example.com/kettle",
+        "external": "1"
+    },
+    {
+        "name": "Marginal",
+        "description": "Reading notes that sync to a plain folder of Markdown files.",
+        "year": "2025",
+        "status": "Active",
+        "url": "https://example.com/marginal",
+        "external": "1"
+    },
+    {
+        "name": "Halftone",
+        "description": "A dither filter in four hundred bytes of CSS.",
+        "year": "2025",
+        "status": "",
+        "url": "https://example.com/halftone",
+        "external": "1"
+    },
+    {
+        "name": "Fieldnotes",
+        "description": "A print-first letter that goes to four hundred people, twice a year.",
+        "year": "2024",
+        "status": "",
+        "url": "https://example.com/fieldnotes",
+        "external": "1"
+    },
+    {
+        "name": "Ridge",
+        "description": "A design token system I built for a team I have since left. Still in use.",
+        "year": "2023",
+        "status": "",
+        "url": "https://example.com/ridge",
+        "external": "1"
+    },
+    {
+        "name": "Pocket Almanac",
+        "description": "A weather app with no icons — only sentences.",
+        "year": "2022",
+        "status": "Archived",
+        "url": "https://example.com/almanac",
+        "external": "1"
+    }
+]

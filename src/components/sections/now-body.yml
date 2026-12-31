@@ -1,0 +1,30 @@
+title: Now body
+description: The Now page — two paragraphs, the "Currently" list, and the last-updated line
+fields:
+    lead:
+        type: textarea
+        label: Opening paragraph
+        rows: 4
+        default: "This is a Now page: what has my attention at the moment I last edited it, rather than a résumé of everything I have ever done."
+    paragraphTwo:
+        type: textarea
+        label: Second paragraph
+        rows: 4
+        default: The short version is that I am trying to finish one thing before starting another, which I have never once managed and am attempting again anyway.
+    label:
+        type: text
+        label: List label
+        default: Currently.
+    updated:
+        type: text
+        label: Last updated line
+        description: Sits under the list. Worth changing whenever you edit this page.
+        default: Updated August 12, 2026, from a kitchen table in Portland.
+    nowItems:
+        type: repeater
+        label: Currently
+        item_label: label
+        add_button_label: Add row
+        sub_fields:
+            label: text
+            detail: textarea

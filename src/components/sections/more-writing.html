@@ -1,0 +1,30 @@
+<Props items exclude="" label="More." />
+<section class="mx-auto max-w-3xl px-6 pt-16 sm:pt-24">
+    <div class="grid gap-8 border-t border-line pt-12 md:grid-cols-[7rem_1fr] md:gap-12 sm:pt-16">
+
+        <h2 class="font-display text-3xl font-normal tracking-tight">{label}</h2>
+
+        <!--
+            The rest of the collection, minus whichever post is open. The page
+            passes the whole run in as $entries and the current slug as exclude.
+        -->
+        <ul role="list" class="min-w-0 border-t border-line">
+            <Foreach items="item">
+                <Continue condition="item.slug == exclude or loop.index > 3" />
+                <li class="border-b border-line">
+                    <a href="{item.link}" class="row-link py-5">
+                        <span class="row-mark absolute top-6 left-0 h-4 w-0.5 bg-accent" aria-hidden="true"></span>
+                        <div class="row-body flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                            <h3 class="min-w-0 text-base font-medium text-ink sm:text-[1.0625rem]">{item.title}</h3>
+                            <div class="row-meta shrink-0 text-base tabular-nums sm:text-sm">
+                                <span class="row-meta-rest text-faint">{item.dateFormatted}</span>
+                                <span class="row-meta-hover text-accent-deep">Read</span>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+            </Foreach>
+        </ul>
+
+    </div>
+</section>

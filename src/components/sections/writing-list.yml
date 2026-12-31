@@ -1,0 +1,40 @@
+title: Writing list
+description: Posts in the hairline row grammar — the four newest, or the whole archive
+fields:
+    label:
+        type: text
+        label: Section label
+        description: Sits in the left rail. One word reads best.
+        default: Writing.
+    showAll:
+        type: toggle
+        label: Show every post
+        description: Off shows the four newest. On is what the Writing page uses.
+        default: ""
+    showMore:
+        type: toggle
+        label: Show the "all writing" link
+        default: "1"
+    moreText:
+        type: text
+        label: Link text
+        default: All writing
+    moreLink:
+        type: url
+        label: Link
+        default: /writing
+    writings:
+        type: repeater
+        label: Posts
+        description: The writings collection. A post's body is edited in Content, under Writings.
+        item_label: title
+        add_button_label: Add post
+        sub_fields:
+            title: text
+            slug: text
+            description: textarea
+            dateFormatted: text
+            year: text
+            readTime: text
+            link: url
+            content: richtext

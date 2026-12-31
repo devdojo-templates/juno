@@ -1,0 +1,16 @@
+<!--
+    One page for every entry in src/data/collections/writings.json.
+    Inside here $writings is the matched entry; $entries is still the whole
+    collection, which is what feeds the list at the bottom.
+-->
+<LayoutsPost
+    :title="writings.title"
+    :description="writings.description"
+    :date="writings.dateFormatted"
+    :read-time="writings.readTime"
+    :entries="entries"
+    :exclude="writings.slug">
+
+    {!! writings.content !!}
+
+</LayoutsPost>

@@ -1,0 +1,29 @@
+<Props
+    greeting="Hey there."
+    heading="I'm Juno, a designer and developer living in Portland, Oregon."
+    body="I build interfaces for small product teams, usually four to six weeks at a time. I write here about the craft of it — hover states worth three weeks, empty screens nobody designed, and the features worth deleting."
+    showAvailability="1"
+    availability="Independent since 2024. Taking one project this spring."
+    contactText="juno@junopark.example"
+    contactLink="mailto:juno@junopark.example"
+/>
+<section class="mx-auto max-w-3xl px-6 pt-16 sm:pt-24">
+
+    <h1 class="max-w-[20ch] font-display text-[clamp(2.5rem,8vw,4.25rem)] leading-[1.06] font-normal tracking-[-0.02em] text-balance" data-reveal>
+        <span class="block">{greeting}</span>
+        {heading}
+    </h1>
+
+    <p class="reveal-1 mt-8 max-w-[56ch] text-base/7 text-pretty text-muted sm:mt-10" data-reveal>{body}</p>
+
+    <If showAvailability>
+        <div class="reveal-2 mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-base sm:text-sm" data-reveal>
+            <p class="flex items-center gap-2 text-muted">
+                <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                {availability}
+            </p>
+            <a href="{contactLink}" class="text-accent-deep underline decoration-line-strong underline-offset-4 hover:decoration-accent">{contactText}</a>
+        </div>
+    </If>
+
+</section>

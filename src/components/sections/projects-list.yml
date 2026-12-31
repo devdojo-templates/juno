@@ -1,0 +1,36 @@
+title: Projects list
+description: Projects in the same row grammar as the writing list — the four newest, or all of them
+fields:
+    label:
+        type: text
+        label: Section label
+        default: Projects.
+    showAll:
+        type: toggle
+        label: Show every project
+        default: ""
+    showMore:
+        type: toggle
+        label: Show the "all projects" link
+        default: "1"
+    moreText:
+        type: text
+        label: Link text
+        default: All projects
+    moreLink:
+        type: url
+        label: Link
+        default: /projects
+    projects:
+        type: repeater
+        label: Projects
+        description: Leave the status empty for most. "Active" earns the amber dot.
+        item_label: name
+        add_button_label: Add project
+        sub_fields:
+            name: text
+            description: textarea
+            year: text
+            status: text
+            url: url
+            external: toggle

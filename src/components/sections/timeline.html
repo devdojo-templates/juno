@@ -1,0 +1,21 @@
+<Props label="Work." />
+<section class="mx-auto max-w-3xl px-6 pt-16 sm:pt-24">
+    <div class="grid gap-8 md:grid-cols-[7rem_1fr] md:gap-12">
+
+        <h2 class="font-display text-3xl font-normal tracking-tight">{label}</h2>
+
+        <!-- Rows come from the timeline collection. These are not links, so they carry no hover. -->
+        <dl class="min-w-0 border-t border-line">
+            <Foreach timeline="item">
+                <div class="grid gap-1 border-b border-line py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                    <dt class="text-base tabular-nums text-faint sm:text-sm">{item.period}</dt>
+                    <dd class="min-w-0">
+                        <p class="text-base font-medium text-ink sm:text-[1.0625rem]">{item.role}, {item.place}</p>
+                        <p class="mt-1.5 max-w-[58ch] text-base text-pretty text-muted sm:text-sm">{item.note}</p>
+                    </dd>
+                </div>
+            </Foreach>
+        </dl>
+
+    </div>
+</section>
